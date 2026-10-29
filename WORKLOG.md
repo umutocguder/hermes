@@ -33,3 +33,20 @@
 ### Sıradaki Adımlar
 - Umut'un belirleyeceği işlev ve kullanım senaryosuna göre (haberleşme, mesajlaşma, API dağıtımı veya ajan orkestrasyonu) `src/` altında modüllerin geliştirilmesi.
 - İlgili modüller için `tests/` altında otomatik testlerin yazılması.
+
+---
+
+## 2026-10-29 21:21 - Hermes Desktop Application Setup & Issue Resolution
+
+### Görev ve Amaç
+- Kullanıcının doğrudan Hermes masaüstü uygulamasını (`Hermes.app`) kurma ve kurulum esnasındaki logları inceleyerek hataları çözme talimatının yerine getirilmesi.
+
+### Problem Tespiti ve Kök Neden (Root Cause Analysis)
+1. Kurulum aşamasında `apps/desktop` paketlenirken `npm run build` komutunun `Could not resolve ... The Yarn Plug'n'Play manifest forbids importing ...` hatasıyla başarısız olduğu görüldü (`~/.hermes/logs/bootstrap-installer.log`).
+2. Kök neden: Kullanıcının ev dizininde (`/Users/umut/`) yer alan sahipsiz `.pnp.cjs`, `package.json` ve `yarn.lock` dosyalarının esbuild tarafından bulunup PnP kısıtlamalarını dayatması nedeniyle bağımlılıkların çözümlenememesiydi.
+
+### Yapılan İşlemler ve Çözüm
+1. `/Users/umut/.pnp.cjs`, `/Users/umut/package.json` ve `/Users/umut/yarn.lock` dosyaları güvenli bir şekilde `/Users/umut/.yarn-home-backup/` dizinine taşındı.
+2. `hermes desktop --build-only` ile Electron masaüstü uygulaması ve yerel bağımlılıklar yeniden derlendi (`apps/desktop/release/mac-arm64/Hermes.app`).
+3. Uygulama `/Applications/Hermes.app` altına taşındı, macOS Gatekeeper karantinası (`xattr -cr`) temizlendi.
+4. Uygulama başlatıldı (`open /Applications/Hermes.app`); `desktop.log` üzerinden backend gateway ve UI bağlantısı başarıyla doğrulandı.

@@ -1,0 +1,35 @@
+# Worklog & AI Context Handoff - Hermes
+
+## 2026-10-29 21:05 - Project Initialization (Clean Scaffolding & Blueprint)
+
+### Görev ve Amaç
+- Umut'un talimatı doğrultusunda (`hermes diye proje açar mısın aşağıya. kod yazma sadece proje aç`) `hermes` projesinin sıfırdan oluşturulması.
+- Kod yazılmaksızın mimari iskeletin, proje dizin ağacının, Git deposunun, IDE entegrasyonunun ve 6 zorunlu Blueprint dosyasının eksiksiz kurulması.
+
+### Teknik Kararlar ve Mimari Değişiklikler
+- **Konum**: `/Users/umut/mycodespaces/hermes` dizininde izole kişisel proje olarak konumlandırıldı (Kural 6).
+- **IDE Entegrasyonu**: `~/.gemini/config/projects/205962a0-77fe-426d-a317-b5f4d94dfdd7.json` oluşturularak Antigravity IDE Projects sekmesinde anında görünür hale getirildi.
+- **GitHub Deposu**: `umutocguder/hermes` adıyla Private repo oluşturuldu ve `origin` olarak bağlandı.
+- **Blueprint Uyumu**: Kural 4 kapsamında `AGENTS.md`, `CLAUDE.md`, `WORKLOG.md`, `README.md`, `.gitignore`, `.github/workflows/ci-cd.yml` dosyaları oluşturuldu.
+- **Marka & Görsel**: Kural 13 gereğince Hermes için özel kanatlı kadüse/heraldik simgeyi barındıran vektörel `logo.svg` ve `favicon.svg` üretildi.
+- **Kod Yazmama Kuralı**: Kullanıcının açık talebi üzerine hiçbir iş/uygulama kodu yazılmadı; `src/`, `tests/`, `scripts/` ve `data/` modül dizinleri temiz ve hazır bırakıldı.
+
+### Etkilenen Dosyalar ve Bileşenler
+- [AGENTS.md](file:///Users/umut/mycodespaces/hermes/AGENTS.md)
+- [CLAUDE.md](file:///Users/umut/mycodespaces/hermes/CLAUDE.md)
+- [WORKLOG.md](file:///Users/umut/mycodespaces/hermes/WORKLOG.md)
+- [README.md](file:///Users/umut/mycodespaces/hermes/README.md)
+- [.gitignore](file:///Users/umut/mycodespaces/hermes/.gitignore)
+- [.github/workflows/ci-cd.yml](file:///Users/umut/mycodespaces/hermes/.github/workflows/ci-cd.yml)
+- [assets/images/logo.svg](file:///Users/umut/mycodespaces/hermes/assets/images/logo.svg)
+- [assets/images/favicon.svg](file:///Users/umut/mycodespaces/hermes/assets/images/favicon.svg)
+- [~/.gemini/config/projects/205962a0-77fe-426d-a317-b5f4d94dfdd7.json](file:///Users/umut/.gemini/config/projects/205962a0-77fe-426d-a317-b5f4d94dfdd7.json)
+
+### Mevcut Durum ve Doğrulama
+- Git başlatıldı (`main` dalı), kullanıcı kimliği `Umut Öçgüder <umutocgdr@gmail.com>` olarak doğrulandı.
+- GitHub Private uzak deposu `https://github.com/umutocguder/hermes.git` aktif.
+- CI/CD iş akışı ve blueprint bütünlüğü kontrol edildi.
+
+### Sıradaki Adımlar
+- Umut'un belirleyeceği işlev ve kullanım senaryosuna göre (haberleşme, mesajlaşma, API dağıtımı veya ajan orkestrasyonu) `src/` altında modüllerin geliştirilmesi.
+- İlgili modüller için `tests/` altında otomatik testlerin yazılması.

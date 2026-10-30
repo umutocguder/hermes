@@ -71,3 +71,6 @@ htmlcov/
 logs/
 data/runtime/
 data/cache/
+
+# graphify generated knowledge graph
+graphify-out/
